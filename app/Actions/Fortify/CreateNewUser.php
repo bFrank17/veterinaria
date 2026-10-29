@@ -27,6 +27,8 @@ class CreateNewUser implements CreatesNewUsers
         return User::create([
             'name' => $input['name'],
             'email' => $input['email'],
+            // Todo usuario que se registra desde la web es propietario de mascotas
+            'rol' => 'propietario',
             'password' => $input['password'],
         ]);
     }
