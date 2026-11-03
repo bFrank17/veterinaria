@@ -1,18 +1,33 @@
-<x-layouts::app :title="__('Dashboard')">
-    <div class="flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
+@extends('layouts.plantilla')
+
+@section('titulo', 'Dashboard')
+
+@section('contenido')
+    <h1>Dashboard</h1>
+    <p>Bienvenido(a), {{ Auth::user()->name }}. Este es tu panel como <strong>{{ $rol }}</strong>.</p>
+
+    <div class="grid">
+        @foreach ($resumen as $item)
+            <div class="tarjeta indicador">
+                <div>{{ $item['etiqueta'] }}</div>
+                <div class="valor">{{ $item['valor'] }}</div>
             </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-        </div>
-        <div class="relative h-full flex-1 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-        </div>
+        @endforeach
     </div>
-</x-layouts::app>
+
+    <div class="tarjeta">
+        <h2>Accesos rápidos</h2>
+
+        @if ($rol === 'administrador')
+            <a href="{{ route('admin.usuarios.create') }}" class="btn btn-primario">Registrar usuario</a>
+            <a href="{{ route('admin.medicamentos.create') }}" class="btn btn-secundario">Registrar medicamento</a>
+        @elseif ($rol === 'veterinario')
+            <a href="{{ route('veterinario.agenda.index') }}" class="btn btn-primario">Ver agenda de hoy</a>
+            <a href="{{ route('veterinario.consultas.create') }}" class="btn btn-secundario">Registrar consulta</a>
+            <a href="{{ route('veterinario.recetas.create') }}" class="btn btn-acento">Emitir receta</a>
+        @else
+            <a href="{{ route('propietario.citas.create') }}" class="btn btn-primario">Solicitar cita</a>
+            <a href="{{ route('propietario.mascotas.create') }}" class="btn btn-secundario">Registrar mascota</a>
+        @endif
+    </div>
+@endsection
