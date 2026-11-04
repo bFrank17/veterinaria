@@ -1,11 +1,85 @@
 <?php
 
+use App\Http\Controllers\Admin\MedicamentoController;
+use App\Http\Controllers\Admin\UsuarioController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InicioController;
+use App\Http\Controllers\Propietario\CitaController;
+use App\Http\Controllers\Propietario\MascotaController;
+use App\Http\Controllers\Veterinario\AgendaController;
+use App\Http\Controllers\Veterinario\ConsultaController;
+use App\Http\Controllers\Veterinario\RecetaController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+/*
+|--------------------------------------------------------------------------
+| Rutas públicas (invitado)
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [InicioController::class, 'index'])->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+/*
+|--------------------------------------------------------------------------
+| Rutas privadas: cualquier usuario autenticado
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth'])->group(function () {
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 });
+
+/*
+|--------------------------------------------------------------------------
+| Módulo Administrador
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'rol:administrador'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+        Route::get('usuarios/crear', [UsuarioController::class, 'create'])->name('usuarios.create');
+        Route::post('usuarios', [UsuarioController::class, 'store'])->name('usuarios.store');
+
+        Route::get('medicamentos', [MedicamentoController::class, 'index'])->name('medicamentos.index');
+        Route::get('medicamentos/crear', [MedicamentoController::class, 'create'])->name('medicamentos.create');
+        Route::post('medicamentos', [MedicamentoController::class, 'store'])->name('medicamentos.store');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Módulo Veterinario
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'rol:veterinario'])
+    ->prefix('veterinario')
+    ->name('veterinario.')
+    ->group(function () {
+        Route::get('agenda', [AgendaController::class, 'index'])->name('agenda.index');
+
+        Route::get('consultas/registrar', [ConsultaController::class, 'create'])->name('consultas.create');
+        Route::post('consultas', [ConsultaController::class, 'store'])->name('consultas.store');
+
+        Route::get('recetas', [RecetaController::class, 'index'])->name('recetas.index');
+        Route::get('recetas/emitir', [RecetaController::class, 'create'])->name('recetas.create');
+        Route::post('recetas', [RecetaController::class, 'store'])->name('recetas.store');
+    });
+
+/*
+|--------------------------------------------------------------------------
+| Módulo Propietario
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'rol:propietario'])
+    ->prefix('propietario')
+    ->name('propietario.')
+    ->group(function () {
+        Route::get('mascotas', [MascotaController::class, 'index'])->name('mascotas.index');
+        Route::get('mascotas/registrar', [MascotaController::class, 'create'])->name('mascotas.create');
+        Route::post('mascotas', [MascotaController::class, 'store'])->name('mascotas.store');
+
+        Route::get('citas', [CitaController::class, 'index'])->name('citas.index');
+        Route::get('citas/solicitar', [CitaController::class, 'create'])->name('citas.create');
+        Route::post('citas', [CitaController::class, 'store'])->name('citas.store');
+    });
 
 require __DIR__.'/settings.php';
