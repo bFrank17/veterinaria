@@ -23,9 +23,10 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
+    /* Paleta VetSystem (ver docs/branding.md) */
+    --color-accent: #0F766E;
+    --color-accent-content: #0F766E;
+    --color-accent-foreground: #FFFFFF;
 }
 
 @layer theme {
