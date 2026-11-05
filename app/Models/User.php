@@ -19,6 +19,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property int $id
  * @property string $name
  * @property string $email
+ * @property string $rol
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property string|null $two_factor_secret
@@ -28,7 +29,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'rol', 'password'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
@@ -58,5 +59,28 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return Str::length($initials) > 1
             ? Str::substr($initials, 0, 1).Str::substr($initials, -1)
             : $initials;
+    }
+
+    /**
+     * Verifica si el usuario tiene el rol indicado.
+     */
+    public function tieneRol(string $rol): bool
+    {
+        return $this->rol === $rol;
+    }
+
+    public function esAdministrador(): bool
+    {
+        return $this->rol === 'administrador';
+    }
+
+    public function esVeterinario(): bool
+    {
+        return $this->rol === 'veterinario';
+    }
+
+    public function esPropietario(): bool
+    {
+        return $this->rol === 'propietario';
     }
 }

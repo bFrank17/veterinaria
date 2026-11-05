@@ -1,0 +1,196 @@
+/* =========================================================
+   VetSystem - Paleta de colores (Hito 1: branding)
+   Todos los colores se definen aquí como variables CSS.
+   Las vistas NO usan colores escritos directamente.
+   ========================================================= */
+:root {
+    --color-primario: #0F766E;     /* Verde azulado: menú, botones principales, encabezados de tabla */
+    --color-secundario: #1E3A5F;   /* Azul marino: encabezado, pie, títulos */
+    --color-acento: #F59E0B;       /* Ámbar: resaltados, enlace activo, badges */
+    --color-fondo: #F4F7F6;        /* Fondo general */
+    --color-texto: #1F2937;        /* Texto principal */
+
+    /* Derivados */
+    --color-superficie: #FFFFFF;
+    --color-borde: #D6E2E0;
+    --color-texto-claro: #FFFFFF;
+    --color-primario-oscuro: #0B5A54;
+    --color-error: #B91C1C;
+    --color-exito-fondo: #DCF3EF;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: var(--color-primario); }
+a:hover { color: var(--color-primario-oscuro); }
+
+h1, h2, h3 { color: var(--color-secundario); }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    background: var(--color-secundario);
+    color: var(--color-texto-claro);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.encabezado .marca {
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+.encabezado .marca span { color: var(--color-acento); }
+.encabezado .usuario { font-size: .9rem; }
+.encabezado .usuario .rol {
+    background: var(--color-acento);
+    color: var(--color-texto);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-left: 6px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* ---------- Menú ---------- */
+.menu {
+    background: var(--color-primario);
+    padding: 0 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+.menu a, .menu button {
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    padding: 12px 14px;
+    display: inline-block;
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+.menu a:hover, .menu button:hover { background: var(--color-primario-oscuro); color: var(--color-texto-claro); }
+.menu a.activo { border-bottom-color: var(--color-acento); font-weight: 600; }
+.menu .derecha { margin-left: auto; display: flex; }
+
+/* ---------- Contenido ---------- */
+.contenido {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px;
+}
+.tarjeta {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.indicador { border-left: 5px solid var(--color-acento); }
+.indicador .valor { font-size: 1.8rem; font-weight: 700; color: var(--color-primario); }
+
+.cabecera-pagina { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Botones ---------- */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-primario { background: var(--color-primario); color: var(--color-texto-claro); }
+.btn-primario:hover { background: var(--color-primario-oscuro); color: var(--color-texto-claro); }
+.btn-secundario { background: var(--color-secundario); color: var(--color-texto-claro); }
+.btn-secundario:hover { color: var(--color-texto-claro); opacity: .9; }
+.btn-acento { background: var(--color-acento); color: var(--color-texto); }
+
+/* ---------- Tablas ---------- */
+.tabla { width: 100%; border-collapse: collapse; background: var(--color-superficie); }
+.tabla th {
+    background: var(--color-primario);
+    color: var(--color-texto-claro);
+    text-align: left;
+    padding: 10px 12px;
+}
+.tabla td { padding: 10px 12px; border-bottom: 1px solid var(--color-borde); }
+.tabla tr:nth-child(even) td { background: var(--color-fondo); }
+.badge {
+    background: var(--color-acento);
+    color: var(--color-texto);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+/* ---------- Formularios ---------- */
+.formulario { max-width: 620px; }
+.campo { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-weight: 600; color: var(--color-secundario); }
+.campo input, .campo select, .campo textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--color-texto);
+    background: var(--color-superficie);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+    outline: 2px solid var(--color-acento);
+    border-color: var(--color-acento);
+}
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.error { color: var(--color-error); font-size: .85rem; }
+.alerta-exito {
+    background: var(--color-exito-fondo);
+    border-left: 5px solid var(--color-primario);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+    background: var(--color-secundario);
+    color: var(--color-texto-claro);
+    text-align: center;
+    padding: 16px;
+    font-size: .85rem;
+}
+
+/* ---------- Bienvenida ---------- */
+.hero {
+    background: var(--color-secundario);
+    color: var(--color-texto-claro);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 24px;
+}
+.hero h1 { color: var(--color-texto-claro); margin-top: 0; }
+.hero h1 span { color: var(--color-acento); }
+
+@media (max-width: 700px) {
+    .fila { grid-template-columns: 1fr; }
+    .encabezado, .menu { padding-left: 14px; padding-right: 14px; }
+}

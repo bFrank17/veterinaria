@@ -1,31 +1,60 @@
-# Laravel + Livewire Starter Kit
+# VetSystem – Sistema de Gestión de Clínica Veterinaria
 
-## Introduction
+Proyecto del curso **Lenguaje de Programación III** (UDH) · Docente: Mg. Omar Sulca Correa
+**Hito 1:** autenticación, vistas sin consultas a BD, navegación por tipo de usuario y paleta de colores.
 
-Our Laravel + [Livewire](https://livewire.laravel.com) starter kit provides a robust, modern starting point for building Laravel applications with a Livewire frontend.
+## Tecnologías
+- Laravel 13 + Starter Kit **Livewire** (autenticación con Laravel Fortify)
+- Blade (`@extends`, `@section`, `@include`) para las vistas del sistema
+- SQLite / MySQL
 
-Livewire is a powerful way of building dynamic, reactive, frontend UIs using just PHP. It's a great fit for teams that primarily use Blade templates and are looking for a simpler alternative to JavaScript-driven SPA frameworks like React and Vue.
+## Instalación
+```bash
+git clone <url-del-repositorio>
+cd veterinaria
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install && npm run build
+composer run dev        # o: php artisan serve
+```
+La aplicación queda en http://localhost:8000
 
-This Livewire starter kit utilizes Livewire 4, TypeScript, Tailwind, and the [Flux UI](https://fluxui.dev) component library.
+## Tipos de usuario
+| Tipo | Descripción |
+|---|---|
+| Invitado | Ve la página de bienvenida, el login y el registro. |
+| Administrador | Gestiona usuarios y el catálogo de medicamentos. |
+| Veterinario | Ve su agenda, registra consultas y emite recetas. |
+| Propietario | Registra sus mascotas y solicita citas. Los usuarios que se registran desde la web son propietarios. |
 
-If you are looking for the alternate configurations of this starter kit, they can be found in the following branches:
+## Credenciales de prueba (creadas con `UserSeeder`)
+> Solo datos de prueba.
 
-- [workos](https://github.com/laravel/livewire-starter-kit/tree/workos) - if WorkOS is selected for authentication
+| Tipo | Correo | Contraseña |
+|---|---|---|
+| Administrador | admin@vetsystem.test | password |
+| Veterinario | veterinario@vetsystem.test | password |
+| Propietario | propietario@vetsystem.test | password |
 
-## Official Documentation
+## Estructura principal
+```
+app/Http/Controllers/
+    InicioController.php, DashboardController.php
+    Admin/        UsuarioController, MedicamentoController
+    Veterinario/  AgendaController, ConsultaController, RecetaController
+    Propietario/  MascotaController, CitaController
+app/Http/Middleware/VerificarRol.php      -> alias 'rol' (403 si el tipo no corresponde)
+resources/views/layouts/plantilla.blade.php -> layout común (encabezado, menú, pie)
+resources/views/partials/                 -> encabezado, menu (@auth/@guest/rol), pie
+resources/views/admin/ veterinario/ propietario/  -> vistas por módulo
+public/css/branding.css                   -> paleta en variables CSS
+docs/                                     -> branding, navegación, bitácora y evidencias
+```
 
-Documentation for all Laravel starter kits can be found on the [Laravel website](https://laravel.com/docs/starter-kits).
-
-## Contributing
-
-Thank you for considering contributing to our starter kit! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-All contributions to the Starter Kits from now on should be made through [Maestro](https://github.com/laravel/maestro).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## License
-
-The Laravel + Livewire starter kit is open-sourced software licensed under the MIT license.
+## Notas del Hito 1
+- Las tablas usan **arreglos estáticos definidos en el controlador**; no hay consultas a la BD (Eloquent / `DB::`) en esas vistas ni en sus controladores.
+- Los formularios tienen `@csrf`, validación y muestran errores con `@error`, pero **todavía no guardan** datos.
+- Rutas protegidas con `auth` y `rol:<tipo>`: un invitado es enviado al login y un usuario de otro tipo recibe **403**.
+- Documentación: [Branding](docs/branding.md) · [Matriz de navegación](docs/navegacion.md) · [Bitácora](docs/bitacora.md)
