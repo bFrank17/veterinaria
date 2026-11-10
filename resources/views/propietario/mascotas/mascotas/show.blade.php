@@ -1,0 +1,59 @@
+@extends('layouts.plantilla')
+
+@section('titulo', $mascota->nombre)
+
+@section('contenido')
+    <div class="cabecera-pagina">
+        <h1>{{ $mascota->nombre }}</h1>
+        <div>
+            <a href="{{ route('propietario.mascotas.edit', $mascota) }}" class="btn btn-secundario">Editar datos</a>
+            <a href="{{ route('propietario.citas.create', ['mascota' => $mascota->id]) }}" class="btn btn-primario">Solicitar cita</a>
+        </div>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Datos de la mascota</h2>
+        <div class="detalle">
+            <div><span>Especie</span>{{ $mascota->especie }}</div>
+            <div><span>Raza</span>{{ $mascota->raza ?? '—' }}</div>
+            <div><span>Sexo</span>{{ ucfirst($mascota->sexo) }}</div>
+            <div><span>Fecha de nacimiento</span>{{ $mascota->fecha_nacimiento->format('d/m/Y') }}</div>
+            <div><span>Edad</span>{{ $mascota->edad() }}</div>
+            <div><span>Peso</span>{{ $mascota->peso ? $mascota->peso.' kg' : '—' }}</div>
+        </div>
+    </div>
+
+    <h2>Historial de citas</h2>
+    @if ($mascota->citas->isEmpty())
+        <div class="tarjeta vacio">
+            <p>{{ $mascota->nombre }} todavía no tiene citas.</p>
+        </div>
+    @else
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Tipo</th>
+                    <th>Motivo</th>
+                    <th>Veterinario</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($mascota->citas as $cita)
+                    <tr>
+                        <td>{{ $cita->fecha->format('d/m/Y') }}</td>
+                        <td>{{ $cita->horaCorta() }}</td>
+                        <td>{{ $cita->tipo }}</td>
+                        <td>{{ $cita->motivo }}</td>
+                        <td>{{ $cita->veterinario->name }}</td>
+                        <td><span class="estado estado-{{ $cita->estado }}">{{ ucfirst($cita->estado) }}</span></td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+
+    <p><a href="{{ route('propietario.mascotas.index') }}">← Volver a mis mascotas</a></p>
+@endsection

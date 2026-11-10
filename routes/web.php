@@ -66,20 +66,26 @@ Route::middleware(['auth', 'rol:veterinario'])
 
 /*
 |--------------------------------------------------------------------------
-| Módulo Propietario
+| Módulo Propietario (cliente) - Hito 2: datos reales
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'rol:propietario'])
     ->prefix('propietario')
     ->name('propietario.')
     ->group(function () {
+        // Mis mascotas
         Route::get('mascotas', [MascotaController::class, 'index'])->name('mascotas.index');
         Route::get('mascotas/registrar', [MascotaController::class, 'create'])->name('mascotas.create');
         Route::post('mascotas', [MascotaController::class, 'store'])->name('mascotas.store');
+        Route::get('mascotas/{mascota}', [MascotaController::class, 'show'])->name('mascotas.show');
+        Route::get('mascotas/{mascota}/editar', [MascotaController::class, 'edit'])->name('mascotas.edit');
+        Route::put('mascotas/{mascota}', [MascotaController::class, 'update'])->name('mascotas.update');
 
+        // Mis citas
         Route::get('citas', [CitaController::class, 'index'])->name('citas.index');
         Route::get('citas/solicitar', [CitaController::class, 'create'])->name('citas.create');
         Route::post('citas', [CitaController::class, 'store'])->name('citas.store');
+        Route::patch('citas/{cita}/cancelar', [CitaController::class, 'cancelar'])->name('citas.cancelar');
     });
 
 require __DIR__.'/settings.php';
