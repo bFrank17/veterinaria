@@ -25,6 +25,12 @@ class UserSeeder extends Seeder
         ]);
 
         User::factory()->create([
+            'name' => 'Dr. Luis Mendoza',
+            'email' => 'lmendoza@vetsystem.test',
+            'rol' => 'veterinario',
+        ]);
+
+        User::factory()->create([
             'name' => 'Juan Pérez',
             'email' => 'propietario@vetsystem.test',
             'rol' => 'propietario',

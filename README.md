@@ -2,6 +2,7 @@
 
 Proyecto del curso **Lenguaje de Programación III** (UDH) · Docente: Mg. Omar Sulca Correa
 **Hito 1:** autenticación, vistas sin consultas a BD, navegación por tipo de usuario y paleta de colores.
+**Hito 2:** módulo principal del cliente (propietario) con datos reales: Mis mascotas y Mis citas.
 
 ## Tecnologías
 - Laravel 13 + Starter Kit **Livewire** (autenticación con Laravel Fortify)
@@ -15,7 +16,7 @@ cd veterinaria
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed
+php artisan migrate --seed        # si ya tenías la BD del Hito 1: php artisan migrate:fresh --seed
 npm install && npm run build
 composer run dev        # o: php artisan serve
 ```
@@ -36,7 +37,9 @@ La aplicación queda en http://localhost:8000
 |---|---|---|
 | Administrador | admin@vetsystem.test | password |
 | Veterinario | veterinario@vetsystem.test | password |
+| Veterinario 2 | lmendoza@vetsystem.test | password |
 | Propietario | propietario@vetsystem.test | password |
+| Propietario 2 | mtorres@vetsystem.test | password |
 
 ## Estructura principal
 ```
@@ -58,3 +61,19 @@ docs/                                     -> branding, navegación, bitácora y 
 - Los formularios tienen `@csrf`, validación y muestran errores con `@error`, pero **todavía no guardan** datos.
 - Rutas protegidas con `auth` y `rol:<tipo>`: un invitado es enviado al login y un usuario de otro tipo recibe **403**.
 - Documentación: [Branding](docs/branding.md) · [Matriz de navegación](docs/navegacion.md) · [Bitácora](docs/bitacora.md)
+
+## Hito 2 – Módulo principal del cliente
+El cliente del sistema es el **propietario de mascotas**. Su módulo trabaja con la base de datos (modelos `Mascota` y `Cita`):
+
+| Funcionalidad | Ruta | Capas |
+|---|---|---|
+| Listado de mis mascotas | `GET /propietario/mascotas` | `MascotaController@index` → `Mascota::listarDelPropietario()` → `propietario/mascotas/index` |
+| Registrar mascota | `GET/POST /propietario/mascotas/registrar` | `MascotaController@create/store` → `mascotas` |
+| Detalle e historial | `GET /propietario/mascotas/{mascota}` | `MascotaController@show` (403 si no es su mascota) |
+| Editar mascota | `GET/PUT /propietario/mascotas/{mascota}/editar` | `MascotaController@edit/update` |
+| Mis citas (filtro por estado) | `GET /propietario/citas` | `CitaController@index` → `Cita::listarDelPropietario()` |
+| Solicitar cita | `GET/POST /propietario/citas/solicitar` | `CitaController@create/store` → valida horario con `Cita::horarioOcupado()` |
+| Cancelar cita | `PATCH /propietario/citas/{cita}/cancelar` | `CitaController@cancelar` |
+
+- Datos de prueba: `MascotaSeeder` (2 mascotas y 3 citas para `propietario@vetsystem.test`, y una mascota de otro propietario).
+- Documentación del hito: [Avance](docs/hito2/avance.md) · [Casos de prueba](docs/hito2/pruebas.md) · [Evidencias](docs/hito2/evidencias/LEEME.md) · Informe en `docs/hito2/`.

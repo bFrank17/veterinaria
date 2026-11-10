@@ -9,6 +9,7 @@ return [
     'confirmed' => 'La confirmación de :attribute no coincide.',
     'date' => 'El campo :attribute no es una fecha válida.',
     'date_format' => 'El campo :attribute no tiene el formato :format.',
+    'exists' => 'El :attribute seleccionado no existe.',
     'email' => 'El campo :attribute debe ser un correo electrónico válido.',
     'in' => 'El :attribute seleccionado no es válido.',
     'integer' => 'El campo :attribute debe ser un número entero.',
@@ -28,7 +29,8 @@ return [
 
     'attributes' => [
         'name' => 'nombre',
-        'email' => 'correo electrónico',
+        'exists' => 'El :attribute seleccionado no existe.',
+    'email' => 'correo electrónico',
         'password' => 'contraseña',
         'rol' => 'tipo de usuario',
         'fecha_nacimiento' => 'fecha de nacimiento',
@@ -36,5 +38,14 @@ return [
         'sintomas' => 'síntomas',
         'presentacion' => 'presentación',
         'duracion' => 'duración',
+        'mascota_id' => 'mascota',
+        'veterinario_id' => 'veterinario',
+        'especie' => 'especie',
+        'sexo' => 'sexo',
+        'peso' => 'peso',
+        'fecha' => 'fecha',
+        'hora' => 'hora',
+        'motivo' => 'motivo',
+        'tipo' => 'tipo de cita',
     ],
 ];

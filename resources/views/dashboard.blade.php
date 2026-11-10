@@ -15,6 +15,22 @@
         @endforeach
     </div>
 
+    @if ($rol === 'propietario')
+        <div class="tarjeta indicador">
+            <h2>Próxima cita</h2>
+            @if ($proximaCita)
+                <p>
+                    <strong>{{ $proximaCita->mascota->nombre }}</strong> ·
+                    {{ $proximaCita->tipo }} ·
+                    {{ $proximaCita->fecha->format('d/m/Y') }} a las {{ $proximaCita->horaCorta() }}
+                    <span class="estado estado-{{ $proximaCita->estado }}">{{ ucfirst($proximaCita->estado) }}</span>
+                </p>
+            @else
+                <p>No tienes citas próximas.</p>
+            @endif
+        </div>
+    @endif
+
     <div class="tarjeta">
         <h2>Accesos rápidos</h2>
 

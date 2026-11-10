@@ -6,7 +6,10 @@ use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -82,5 +85,29 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function esPropietario(): bool
     {
         return $this->rol === 'propietario';
+    }
+
+    /**
+     * Mascotas del propietario.
+     */
+    public function mascotas(): HasMany
+    {
+        return $this->hasMany(Mascota::class, 'user_id');
+    }
+
+    /**
+     * Citas del propietario (a través de sus mascotas).
+     */
+    public function citas(): HasManyThrough
+    {
+        return $this->hasManyThrough(Cita::class, Mascota::class, 'user_id', 'mascota_id');
+    }
+
+    /**
+     * Solo usuarios con rol veterinario.
+     */
+    public function scopeVeterinarios(Builder $query): Builder
+    {
+        return $query->where('rol', 'veterinario')->orderBy('name');
     }
 }
