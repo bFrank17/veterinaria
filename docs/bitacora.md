@@ -18,5 +18,6 @@
 |---|---|---|---|---|
 | 10/11/2026 | Migraciones, modelos Mascota y Cita, seeders con datos de prueba | Atencia Ponce, Franklin | 1 h 30 min | En la PC nueva `npm run build` fallaba por Node 18: se instaló Node 26 portable en Laragon. |
 | 10/11/2026 | CRUD de mascotas y solicitud/cancelación de citas conectados a la BD | Atencia Ponce, Franklin | 2 h | Un propietario podía abrir mascotas ajenas cambiando el id en la URL: se verificó el dueño y se respondió 403. |
-| | | | | |
+| 10/11/2026 | Pruebas del módulo y capturas de evidencias | Atencia Ponce, Franklin | 45 min | Las vistas nuevas no se mostraban porque estaban en una subcarpeta repetida: se movieron a su carpeta correcta (commit fix). |
+| 12/11/2026 | Informe de evidencias y actualización de documentación | Atencia Ponce, Franklin | 1 h | La rama del Hito 2 no tenía las capturas del Hito 1: se integró main en la rama con `git merge main`. |
 
