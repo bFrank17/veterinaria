@@ -48,6 +48,11 @@ class Mascota extends Model
         return $this->hasMany(Cita::class);
     }
 
+    public function consultas(): HasMany
+    {
+        return $this->hasMany(Consulta::class);
+    }
+
     /**
      * Solo las mascotas del propietario indicado.
      */

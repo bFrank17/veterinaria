@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Cita extends Model
 {
@@ -38,6 +39,30 @@ class Cita extends Model
     public function veterinario(): BelongsTo
     {
         return $this->belongsTo(User::class, 'veterinario_id');
+    }
+
+    public function consulta(): HasOne
+    {
+        return $this->hasOne(Consulta::class);
+    }
+
+    /**
+     * Agenda de un veterinario. Si se indica una fecha, solo trae las citas de ese día.
+     */
+    public static function agendaDelVeterinario(int $veterinarioId, ?string $fecha = null)
+    {
+        return static::where('veterinario_id', $veterinarioId)
+            ->with(['mascota.propietario', 'consulta'])
+            ->when($fecha, fn (Builder $q) => $q->whereDate('fecha', $fecha))
+            ->when(! $fecha, fn (Builder $q) => $q->whereDate('fecha', '>=', today()))
+            ->orderBy('fecha')
+            ->orderBy('hora')
+            ->get();
+    }
+
+    public function sePuedeAtender(): bool
+    {
+        return $this->estado === 'pendiente' || $this->estado === 'confirmada';
     }
 
     /**
