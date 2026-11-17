@@ -20,7 +20,7 @@
 
         @if (Auth::user()->esVeterinario())
             <a href="{{ route('veterinario.agenda.index') }}" class="{{ request()->routeIs('veterinario.agenda.*') ? 'activo' : '' }}">Agenda</a>
-            <a href="{{ route('veterinario.consultas.create') }}" class="{{ request()->routeIs('veterinario.consultas.*') ? 'activo' : '' }}">Registrar consulta</a>
+            <a href="{{ route('veterinario.consultas.index') }}" class="{{ request()->routeIs('veterinario.consultas.*') ? 'activo' : '' }}">Consultas</a>
             <a href="{{ route('veterinario.recetas.index') }}" class="{{ request()->routeIs('veterinario.recetas.*') ? 'activo' : '' }}">Recetas</a>
         @endif
 

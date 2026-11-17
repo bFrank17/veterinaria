@@ -3,22 +3,37 @@
 namespace App\Http\Controllers\Veterinario;
 
 use App\Http\Controllers\Controller;
+use App\Models\Cita;
+use Illuminate\Http\Request;
 
 class AgendaController extends Controller
 {
     /**
-     * Agenda del día del veterinario (datos de ejemplo).
+     * Muestra las citas del veterinario. Sin fecha muestra todas las próximas.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $citas = [
-            ['hora' => '09:00', 'mascota' => 'Max', 'especie' => 'Perro', 'propietario' => 'Juan Pérez', 'tipo' => 'Consulta', 'estado' => 'Confirmada'],
-            ['hora' => '09:30', 'mascota' => 'Luna', 'especie' => 'Gato', 'propietario' => 'María Torres', 'tipo' => 'Vacunación', 'estado' => 'Confirmada'],
-            ['hora' => '10:30', 'mascota' => 'Rocky', 'especie' => 'Perro', 'propietario' => 'Pedro Huamán', 'tipo' => 'Cirugía', 'estado' => 'Pendiente'],
-            ['hora' => '11:30', 'mascota' => 'Nala', 'especie' => 'Gato', 'propietario' => 'Rosa Ccori', 'tipo' => 'Control', 'estado' => 'Atendida'],
-            ['hora' => '15:00', 'mascota' => 'Toby', 'especie' => 'Perro', 'propietario' => 'Juan Pérez', 'tipo' => 'Desparasitación', 'estado' => 'Pendiente'],
-        ];
+        $fecha = $request->query('fecha');
 
-        return view('veterinario.agenda.index', compact('citas'));
+        if ($fecha && ! strtotime($fecha)) {
+            $fecha = null;
+        }
+
+        $citas = Cita::agendaDelVeterinario($request->user()->id, $fecha);
+
+        return view('veterinario.agenda.index', compact('citas', 'fecha'));
+    }
+
+    public function confirmar(Request $request, Cita $cita)
+    {
+        abort_unless($cita->veterinario_id === $request->user()->id, 403, 'Esta cita no está asignada a ti.');
+
+        if ($cita->estado !== 'pendiente') {
+            return back()->withErrors(['cita' => 'Solo se pueden confirmar citas pendientes.']);
+        }
+
+        $cita->update(['estado' => 'confirmada']);
+
+        return back()->with('success', 'Cita de '.$cita->mascota->nombre.' confirmada.');
     }
 }

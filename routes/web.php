@@ -55,13 +55,16 @@ Route::middleware(['auth', 'rol:veterinario'])
     ->name('veterinario.')
     ->group(function () {
         Route::get('agenda', [AgendaController::class, 'index'])->name('agenda.index');
+        Route::patch('citas/{cita}/confirmar', [AgendaController::class, 'confirmar'])->name('citas.confirmar');
 
-        Route::get('consultas/registrar', [ConsultaController::class, 'create'])->name('consultas.create');
-        Route::post('consultas', [ConsultaController::class, 'store'])->name('consultas.store');
+        Route::get('consultas', [ConsultaController::class, 'index'])->name('consultas.index');
+        Route::get('citas/{cita}/atender', [ConsultaController::class, 'create'])->name('consultas.create');
+        Route::post('citas/{cita}/atender', [ConsultaController::class, 'store'])->name('consultas.store');
+        Route::get('consultas/{consulta}', [ConsultaController::class, 'show'])->name('consultas.show');
 
         Route::get('recetas', [RecetaController::class, 'index'])->name('recetas.index');
-        Route::get('recetas/emitir', [RecetaController::class, 'create'])->name('recetas.create');
-        Route::post('recetas', [RecetaController::class, 'store'])->name('recetas.store');
+        Route::get('consultas/{consulta}/receta', [RecetaController::class, 'create'])->name('recetas.create');
+        Route::post('consultas/{consulta}/receta', [RecetaController::class, 'store'])->name('recetas.store');
     });
 
 /*
