@@ -55,5 +55,25 @@
         </table>
     @endif
 
+    <h2>Historial clínico</h2>
+    @if ($mascota->consultas->isEmpty())
+        <div class="tarjeta vacio">
+            <p>Todavía no hay consultas registradas.</p>
+        </div>
+    @else
+        @foreach ($mascota->consultas as $consulta)
+            <div class="tarjeta">
+                <strong>{{ $consulta->created_at->format('d/m/Y') }}</strong> · {{ $consulta->veterinario->name }}
+                <p><b>Diagnóstico:</b> {{ $consulta->diagnostico }}</p>
+                @if ($consulta->tratamiento)
+                    <p><b>Tratamiento:</b> {{ $consulta->tratamiento }}</p>
+                @endif
+                @foreach ($consulta->recetas as $receta)
+                    <p class="receta">Receta {{ $receta->codigo }}: {{ $receta->medicamento->nombreCompleto() }}, {{ $receta->dosis }} {{ strtolower($receta->frecuencia) }} por {{ $receta->duracion_dias }} días.</p>
+                @endforeach
+            </div>
+        @endforeach
+    @endif
+
     <p><a href="{{ route('propietario.mascotas.index') }}">← Volver a mis mascotas</a></p>
 @endsection
