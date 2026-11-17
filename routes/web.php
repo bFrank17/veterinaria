@@ -36,13 +36,12 @@ Route::middleware(['auth', 'rol:administrador'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-        Route::get('usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
-        Route::get('usuarios/crear', [UsuarioController::class, 'create'])->name('usuarios.create');
-        Route::post('usuarios', [UsuarioController::class, 'store'])->name('usuarios.store');
+        Route::resource('usuarios', UsuarioController::class)
+            ->except('show')
+            ->parameters(['usuarios' => 'usuario']);
 
-        Route::get('medicamentos', [MedicamentoController::class, 'index'])->name('medicamentos.index');
-        Route::get('medicamentos/crear', [MedicamentoController::class, 'create'])->name('medicamentos.create');
-        Route::post('medicamentos', [MedicamentoController::class, 'store'])->name('medicamentos.store');
+        Route::resource('medicamentos', MedicamentoController::class)
+            ->except('show');
     });
 
 /*
