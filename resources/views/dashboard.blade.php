@@ -37,10 +37,11 @@
         @if ($rol === 'administrador')
             <a href="{{ route('admin.usuarios.create') }}" class="btn btn-primario">Registrar usuario</a>
             <a href="{{ route('admin.medicamentos.create') }}" class="btn btn-secundario">Registrar medicamento</a>
+            <a href="{{ route('admin.medicamentos.index') }}" class="btn btn-acento">Revisar stock</a>
         @elseif ($rol === 'veterinario')
-            <a href="{{ route('veterinario.agenda.index') }}" class="btn btn-primario">Ver agenda de hoy</a>
-            <a href="{{ route('veterinario.consultas.create') }}" class="btn btn-secundario">Registrar consulta</a>
-            <a href="{{ route('veterinario.recetas.create') }}" class="btn btn-acento">Emitir receta</a>
+            <a href="{{ route('veterinario.agenda.index', ['fecha' => date('Y-m-d')]) }}" class="btn btn-primario">Ver agenda de hoy</a>
+            <a href="{{ route('veterinario.consultas.index') }}" class="btn btn-secundario">Consultas atendidas</a>
+            <a href="{{ route('veterinario.recetas.index') }}" class="btn btn-acento">Recetas emitidas</a>
         @else
             <a href="{{ route('propietario.citas.create') }}" class="btn btn-primario">Solicitar cita</a>
             <a href="{{ route('propietario.mascotas.create') }}" class="btn btn-secundario">Registrar mascota</a>
