@@ -3,24 +3,21 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Medicamento;
 use Illuminate\Http\Request;
 
 class MedicamentoController extends Controller
 {
-    /**
-     * Catálogo de medicamentos (datos de ejemplo).
-     */
-    public function index()
+    public function index(Request $request)
     {
-        $medicamentos = [
-            ['id' => 1, 'nombre' => 'Amoxicilina', 'presentacion' => 'Tabletas 250 mg', 'stock' => 120],
-            ['id' => 2, 'nombre' => 'Meloxicam', 'presentacion' => 'Suspensión oral 1.5 mg/ml', 'stock' => 35],
-            ['id' => 3, 'nombre' => 'Ivermectina', 'presentacion' => 'Inyectable 1 %', 'stock' => 18],
-            ['id' => 4, 'nombre' => 'Praziquantel', 'presentacion' => 'Tabletas 50 mg', 'stock' => 64],
-            ['id' => 5, 'nombre' => 'Vacuna antirrábica', 'presentacion' => 'Frasco 1 dosis', 'stock' => 40],
-        ];
+        $buscar = trim((string) $request->query('buscar'));
 
-        return view('admin.medicamentos.index', compact('medicamentos'));
+        $medicamentos = Medicamento::when($buscar, fn ($q) => $q->where('nombre', 'like', '%'.$buscar.'%'))
+            ->withCount('recetas')
+            ->orderBy('nombre')
+            ->get();
+
+        return view('admin.medicamentos.index', compact('medicamentos', 'buscar'));
     }
 
     public function create()
@@ -30,13 +27,45 @@ class MedicamentoController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nombre' => 'required|string|max:120',
-            'presentacion' => 'required|string|max:120',
-            'stock' => 'required|integer|min:0',
-        ]);
+        $medicamento = Medicamento::create($request->validate($this->reglas()));
 
         return redirect()->route('admin.medicamentos.index')
-            ->with('success', 'Datos válidos. (Hito 1: el medicamento aún no se guarda en la base de datos)');
+            ->with('success', 'Medicamento '.$medicamento->nombre.' registrado.');
+    }
+
+    public function edit(Medicamento $medicamento)
+    {
+        return view('admin.medicamentos.edit', compact('medicamento'));
+    }
+
+    public function update(Request $request, Medicamento $medicamento)
+    {
+        $medicamento->update($request->validate($this->reglas()));
+
+        return redirect()->route('admin.medicamentos.index')
+            ->with('success', 'Medicamento '.$medicamento->nombre.' actualizado.');
+    }
+
+    /**
+     * Elimina el medicamento solo si no aparece en ninguna receta.
+     */
+    public function destroy(Medicamento $medicamento)
+    {
+        if ($medicamento->estaEnUso()) {
+            return back()->withErrors(['medicamento' => 'No se puede eliminar '.$medicamento->nombre.' porque ya figura en recetas.']);
+        }
+
+        $medicamento->delete();
+
+        return back()->with('success', 'Medicamento eliminado.');
+    }
+
+    private function reglas(): array
+    {
+        return [
+            'nombre' => 'required|string|max:120',
+            'presentacion' => 'required|string|max:120',
+            'stock' => 'required|integer|min:0|max:100000',
+        ];
     }
 }

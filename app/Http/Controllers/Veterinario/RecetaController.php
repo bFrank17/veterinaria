@@ -3,44 +3,64 @@
 namespace App\Http\Controllers\Veterinario;
 
 use App\Http\Controllers\Controller;
+use App\Models\Consulta;
+use App\Models\Medicamento;
+use App\Models\Receta;
 use Illuminate\Http\Request;
 
 class RecetaController extends Controller
 {
-    /**
-     * Recetas emitidas (datos de ejemplo).
-     */
-    public function index()
+    public function index(Request $request)
     {
-        $recetas = [
-            ['codigo' => 'REC-0001', 'fecha' => '03/11/2026', 'mascota' => 'Max', 'medicamento' => 'Amoxicilina 250 mg', 'indicaciones' => '1 tableta cada 12 h por 7 días'],
-            ['codigo' => 'REC-0002', 'fecha' => '04/11/2026', 'mascota' => 'Luna', 'medicamento' => 'Meloxicam 1.5 mg/ml', 'indicaciones' => '0.5 ml cada 24 h por 3 días'],
-            ['codigo' => 'REC-0003', 'fecha' => '05/11/2026', 'mascota' => 'Toby', 'medicamento' => 'Praziquantel 50 mg', 'indicaciones' => 'Dosis única'],
-        ];
+        $recetas = Receta::listarDelVeterinario($request->user()->id);
 
         return view('veterinario.recetas.index', compact('recetas'));
     }
 
-    public function create()
+    public function create(Request $request, Consulta $consulta)
     {
-        $mascotas = ['Max (Perro)', 'Luna (Gato)', 'Rocky (Perro)'];
-        $medicamentos = ['Amoxicilina 250 mg', 'Meloxicam 1.5 mg/ml', 'Ivermectina 1 %', 'Praziquantel 50 mg'];
+        $this->verificarConsulta($request, $consulta);
 
-        return view('veterinario.recetas.create', compact('mascotas', 'medicamentos'));
+        $consulta->load('mascota');
+        $medicamentos = Medicamento::orderBy('nombre')->get();
+
+        return view('veterinario.recetas.create', compact('consulta', 'medicamentos'));
     }
 
-    public function store(Request $request)
+    /**
+     * Emite una receta para la consulta y descuenta una unidad del stock.
+     */
+    public function store(Request $request, Consulta $consulta)
     {
-        $request->validate([
-            'mascota' => 'required|string',
-            'medicamento' => 'required|string',
+        $this->verificarConsulta($request, $consulta);
+
+        $datos = $request->validate([
+            'medicamento_id' => 'required|integer|exists:medicamentos,id',
             'dosis' => 'required|string|max:100',
             'frecuencia' => 'required|string|max:100',
-            'duracion' => 'required|integer|min:1',
+            'duracion_dias' => 'required|integer|min:1|max:365',
             'indicaciones' => 'nullable|string|max:500',
         ]);
 
-        return redirect()->route('veterinario.recetas.index')
-            ->with('success', 'Datos válidos. (Hito 1: la receta aún no se guarda en la base de datos)');
+        $medicamento = Medicamento::findOrFail($datos['medicamento_id']);
+
+        if ($medicamento->stock < 1) {
+            return back()->withInput()->withErrors(['medicamento_id' => 'No hay stock de '.$medicamento->nombre.'.']);
+        }
+
+        $receta = Receta::create($datos + [
+            'codigo' => Receta::siguienteCodigo(),
+            'consulta_id' => $consulta->id,
+        ]);
+
+        $medicamento->decrement('stock');
+
+        return redirect()->route('veterinario.consultas.show', $consulta)
+            ->with('success', 'Receta '.$receta->codigo.' emitida correctamente.');
+    }
+
+    private function verificarConsulta(Request $request, Consulta $consulta): void
+    {
+        abort_unless($consulta->veterinario_id === $request->user()->id, 403, 'Esta consulta no es tuya.');
     }
 }

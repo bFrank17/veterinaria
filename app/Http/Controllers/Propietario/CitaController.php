@@ -63,6 +63,10 @@ class CitaController extends Controller
             return back()->withInput()->withErrors(['veterinario_id' => 'Selecciona un veterinario válido.']);
         }
 
+        if ($datos['fecha'] === today()->format('Y-m-d') && $datos['hora'] <= now()->format('H:i')) {
+            return back()->withInput()->withErrors(['hora' => 'Esa hora ya pasó. Elige una hora posterior a la actual.']);
+        }
+
         // El veterinario no debe tener otra cita a la misma hora
         if (Cita::horarioOcupado($datos['veterinario_id'], $datos['fecha'], $datos['hora'])) {
             return back()->withInput()->withErrors(['hora' => 'El veterinario ya tiene una cita en ese horario. Elige otra hora.']);

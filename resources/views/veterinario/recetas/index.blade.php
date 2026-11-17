@@ -3,31 +3,36 @@
 @section('titulo', 'Recetas')
 
 @section('contenido')
-    <div class="cabecera-pagina">
-        <h1>Recetas emitidas</h1>
-        <a href="{{ route('veterinario.recetas.create') }}" class="btn btn-primario">+ Emitir receta</a>
-    </div>
+    <h1>Recetas emitidas</h1>
 
-    <table class="tabla">
-        <thead>
-            <tr>
-                <th>Código</th>
-                <th>Fecha</th>
-                <th>Mascota</th>
-                <th>Medicamento</th>
-                <th>Indicaciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($recetas as $receta)
+    @if ($recetas->isEmpty())
+        <div class="tarjeta vacio">
+            <p>Aún no has emitido recetas. Se emiten desde el detalle de una consulta.</p>
+        </div>
+    @else
+        <table class="tabla">
+            <thead>
                 <tr>
-                    <td>{{ $receta['codigo'] }}</td>
-                    <td>{{ $receta['fecha'] }}</td>
-                    <td>{{ $receta['mascota'] }}</td>
-                    <td>{{ $receta['medicamento'] }}</td>
-                    <td>{{ $receta['indicaciones'] }}</td>
+                    <th>Código</th>
+                    <th>Fecha</th>
+                    <th>Mascota</th>
+                    <th>Medicamento</th>
+                    <th>Indicación</th>
+                    <th></th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach ($recetas as $receta)
+                    <tr>
+                        <td>{{ $receta->codigo }}</td>
+                        <td>{{ $receta->created_at->format('d/m/Y') }}</td>
+                        <td>{{ $receta->consulta->mascota->nombre }}</td>
+                        <td>{{ $receta->medicamento->nombreCompleto() }}</td>
+                        <td>{{ $receta->dosis }}, {{ $receta->frecuencia }} por {{ $receta->duracion_dias }} días</td>
+                        <td><a href="{{ route('veterinario.consultas.show', $receta->consulta) }}">Ver consulta</a></td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
 @endsection

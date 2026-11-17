@@ -47,5 +47,13 @@ return [
         'hora' => 'hora',
         'motivo' => 'motivo',
         'tipo' => 'tipo de cita',
+        'temperatura' => 'temperatura',
+        'tratamiento' => 'tratamiento',
+        'medicamento_id' => 'medicamento',
+        'dosis' => 'dosis',
+        'frecuencia' => 'frecuencia',
+        'duracion_dias' => 'duración',
+        'nombre' => 'nombre',
+        'stock' => 'stock',
     ],
 ];

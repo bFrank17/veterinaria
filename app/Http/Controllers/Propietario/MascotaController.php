@@ -45,7 +45,10 @@ class MascotaController extends Controller
     {
         $this->verificarPropietario($request, $mascota);
 
-        $mascota->load(['citas' => fn ($q) => $q->with('veterinario')->orderByDesc('fecha')]);
+        $mascota->load([
+            'citas' => fn ($q) => $q->with('veterinario')->orderByDesc('fecha'),
+            'consultas' => fn ($q) => $q->with(['veterinario', 'recetas.medicamento'])->latest(),
+        ]);
 
         return view('propietario.mascotas.show', compact('mascota'));
     }

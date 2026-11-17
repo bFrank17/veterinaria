@@ -3,14 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cita;
+use App\Models\Consulta;
+use App\Models\Medicamento;
+use App\Models\Receta;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
     /**
-     * Página principal del usuario autenticado.
-     * Hito 2: el panel del propietario (cliente) muestra datos reales de la BD.
-     * Los paneles de administrador y veterinario siguen con datos de ejemplo.
+     * Panel principal con los indicadores del rol del usuario.
      */
     public function index(Request $request)
     {
@@ -20,14 +22,14 @@ class DashboardController extends Controller
 
         $resumen = match ($rol) {
             'administrador' => [
-                ['etiqueta' => 'Usuarios registrados', 'valor' => 24],
-                ['etiqueta' => 'Veterinarios', 'valor' => 4],
-                ['etiqueta' => 'Medicamentos en catálogo', 'valor' => 58],
+                ['etiqueta' => 'Usuarios registrados', 'valor' => User::count()],
+                ['etiqueta' => 'Veterinarios', 'valor' => User::where('rol', 'veterinario')->count()],
+                ['etiqueta' => 'Medicamentos con stock bajo', 'valor' => Medicamento::where('stock', '<', 10)->count()],
             ],
             'veterinario' => [
-                ['etiqueta' => 'Citas de hoy', 'valor' => 6],
-                ['etiqueta' => 'Cirugías programadas', 'valor' => 1],
-                ['etiqueta' => 'Recetas emitidas (mes)', 'valor' => 37],
+                ['etiqueta' => 'Citas de hoy', 'valor' => $usuario->citasAsignadas()->whereDate('fecha', today())->where('estado', '!=', 'cancelada')->count()],
+                ['etiqueta' => 'Consultas atendidas', 'valor' => Consulta::where('veterinario_id', $usuario->id)->count()],
+                ['etiqueta' => 'Recetas emitidas', 'valor' => Receta::whereHas('consulta', fn ($q) => $q->where('veterinario_id', $usuario->id))->count()],
             ],
             default => [
                 ['etiqueta' => 'Mis mascotas', 'valor' => $usuario->mascotas()->count()],

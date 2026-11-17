@@ -103,6 +103,11 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->hasManyThrough(Cita::class, Mascota::class, 'user_id', 'mascota_id');
     }
 
+    public function citasAsignadas(): HasMany
+    {
+        return $this->hasMany(Cita::class, 'veterinario_id');
+    }
+
     /**
      * Solo usuarios con rol veterinario.
      */

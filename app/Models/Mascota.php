@@ -48,6 +48,11 @@ class Mascota extends Model
         return $this->hasMany(Cita::class);
     }
 
+    public function consultas(): HasMany
+    {
+        return $this->hasMany(Consulta::class);
+    }
+
     /**
      * Solo las mascotas del propietario indicado.
      */
@@ -76,6 +81,10 @@ class Mascota extends Model
 
         if ($diff->y > 0) {
             return $diff->y.' '.($diff->y === 1 ? 'año' : 'años');
+        }
+
+        if ($diff->m === 0) {
+            return 'menos de 1 mes';
         }
 
         return $diff->m.' '.($diff->m === 1 ? 'mes' : 'meses');
