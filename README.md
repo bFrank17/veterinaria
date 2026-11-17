@@ -3,6 +3,7 @@
 Proyecto del curso **Lenguaje de Programación III** (UDH) · Docente: Mg. Omar Sulca Correa
 **Hito 1:** autenticación, vistas sin consultas a BD, navegación por tipo de usuario y paleta de colores.
 **Hito 2:** módulo principal del cliente (propietario) con datos reales: Mis mascotas y Mis citas.
+**Hito 3:** módulos del veterinario y del administrador con datos reales (avance del 85%).
 
 ## Tecnologías
 - Laravel 13 + Starter Kit **Livewire** (autenticación con Laravel Fortify)
@@ -77,3 +78,19 @@ El cliente del sistema es el **propietario de mascotas**. Su módulo trabaja con
 
 - Datos de prueba: `MascotaSeeder` (2 mascotas y 3 citas para `propietario@vetsystem.test`, y una mascota de otro propietario).
 - Documentación del hito: [Avance](docs/hito2/avance.md) · [Casos de prueba](docs/hito2/pruebas.md) · [Evidencias](docs/hito2/evidencias/LEEME.md) · Informe en `docs/hito2/`.
+
+## Hito 3 – Veterinario y administrador
+| Rol | Funcionalidades |
+|---|---|
+| Veterinario | Agenda con filtro por fecha, confirmar cita, atender cita (consulta con historial clínico), emitir recetas con control de stock, listado de consultas y recetas |
+| Administrador | CRUD de usuarios (con filtro por rol) y de medicamentos (con búsqueda y aviso de stock bajo) |
+| Propietario | Ve el historial clínico y las recetas de cada mascota |
+
+Tablas nuevas: `medicamentos`, `consultas`, `recetas`. Datos de prueba: `MedicamentoSeeder` y `ConsultaSeeder`.
+
+El script de la base de datos está en `database/script.sql`. Para regenerarlo después de migrar:
+```bash
+mysqldump -u root --no-data veterinaria > database/script.sql
+```
+
+Documentación del hito: [Avance](docs/hito3/avance.md) · [Pruebas](docs/hito3/pruebas.md) · [Errores](docs/hito3/errores.md) · [Plan](docs/hito3/plan.md) · [Capturas](docs/hito3/capturas/LEEME.md)
