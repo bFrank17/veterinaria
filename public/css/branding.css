@@ -222,6 +222,12 @@ h1, h2, h3 { color: var(--color-secundario); }
 .estado-atendida { background: var(--color-secundario); color: var(--color-texto-claro); }
 .estado-cancelada { background: var(--color-borde); color: var(--color-texto); }
 
+.filtro-fecha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.filtro-fecha input { padding: 6px 10px; border: 1px solid var(--color-borde); border-radius: 6px; font: inherit; }
+.acciones form { display: inline; }
+.acciones .btn { margin: 2px 4px 2px 0; }
+.campo-check label { font-weight: 400; display: flex; gap: 8px; align-items: center; }
+
 @media (max-width: 700px) {
     .fila { grid-template-columns: 1fr; }
     .encabezado, .menu { padding-left: 14px; padding-right: 14px; }
