@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             MascotaSeeder::class,
             MedicamentoSeeder::class,
             ConsultaSeeder::class,
+            VacunacionSeeder::class,
         ]);
     }
 }
