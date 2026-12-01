@@ -1,0 +1,108 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam linetype ortho
+hide circle
+hide methods
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1E3A5F
+  HeaderBackgroundColor #DCF3EF
+}
+
+entity users {
+  * id : BIGINT <<PK>>
+  --
+  name : VARCHAR(255)
+  email : VARCHAR(255) <<UNIQUE>>
+  email_verified_at : TIMESTAMP
+  password : VARCHAR(255)
+  rol : ENUM(administrador, veterinario, propietario)
+  remember_token : VARCHAR(100)
+  two_factor_secret : TEXT
+  two_factor_recovery_codes : TEXT
+  two_factor_confirmed_at : TIMESTAMP
+  created_at / updated_at
+}
+entity mascotas {
+  * id : BIGINT <<PK>>
+  --
+  user_id : BIGINT <<FK>>
+  nombre : VARCHAR(80)
+  especie : VARCHAR(30)
+  raza : VARCHAR(80)
+  sexo : ENUM(macho, hembra)
+  fecha_nacimiento : DATE
+  peso : DECIMAL(5,2)
+  created_at / updated_at
+}
+entity citas {
+  * id : BIGINT <<PK>>
+  --
+  mascota_id : BIGINT <<FK>>
+  veterinario_id : BIGINT <<FK>>
+  fecha : DATE
+  hora : TIME
+  tipo : VARCHAR(30)
+  motivo : VARCHAR(255)
+  estado : ENUM(pendiente, confirmada, atendida, cancelada)
+  created_at / updated_at
+}
+entity consultas {
+  * id : BIGINT <<PK>>
+  --
+  cita_id : BIGINT <<FK, UNIQUE>>
+  mascota_id : BIGINT <<FK>>
+  veterinario_id : BIGINT <<FK>>
+  sintomas : TEXT
+  diagnostico : TEXT
+  tratamiento : TEXT
+  peso : DECIMAL(5,2)
+  temperatura : DECIMAL(4,1)
+  created_at / updated_at
+}
+entity medicamentos {
+  * id : BIGINT <<PK>>
+  --
+  nombre : VARCHAR(120)
+  presentacion : VARCHAR(120)
+  stock : INT UNSIGNED
+  created_at / updated_at
+}
+entity recetas {
+  * id : BIGINT <<PK>>
+  --
+  codigo : VARCHAR(20) <<UNIQUE>>
+  consulta_id : BIGINT <<FK>>
+  medicamento_id : BIGINT <<FK>>
+  dosis : VARCHAR(100)
+  frecuencia : VARCHAR(100)
+  duracion_dias : SMALLINT
+  indicaciones : TEXT
+  created_at / updated_at
+}
+entity vacunaciones {
+  * id : BIGINT <<PK>>
+  --
+  mascota_id : BIGINT <<FK>>
+  veterinario_id : BIGINT <<FK>>
+  tipo : ENUM(vacuna, desparasitacion)
+  producto : VARCHAR(120)
+  fecha_aplicacion : DATE
+  proxima_dosis : DATE
+  observaciones : VARCHAR(255)
+  recordatorio_enviado_at : TIMESTAMP
+  created_at / updated_at
+}
+
+users ||--o{ mascotas : "user_id"
+mascotas ||--o{ citas : "mascota_id"
+users ||--o{ citas : "veterinario_id"
+citas ||--o| consultas : "cita_id"
+mascotas ||--o{ consultas : "mascota_id"
+users ||--o{ consultas : "veterinario_id"
+consultas ||--o{ recetas : "consulta_id"
+medicamentos ||--o{ recetas : "medicamento_id"
+mascotas ||--o{ vacunaciones : "mascota_id"
+users ||--o{ vacunaciones : "veterinario_id"
+@enduml

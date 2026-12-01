@@ -1,0 +1,133 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #0F766E
+  HeaderBackgroundColor #DCF3EF
+}
+hide circle
+
+class Model <<Eloquent>>
+
+class User {
+  + id : bigint
+  + name : string
+  + email : string
+  + password : string <<hashed>>
+  + rol : enum
+  + tieneRol(rol) : bool
+  + esAdministrador() : bool
+  + esVeterinario() : bool
+  + esPropietario() : bool
+  + mascotas() : HasMany
+  + citas() : HasManyThrough
+  + citasAsignadas() : HasMany
+  + scopeVeterinarios(query)
+}
+
+class Mascota {
+  + ESPECIES : array
+  + nombre : string
+  + especie : string
+  + raza : string
+  + sexo : enum
+  + fecha_nacimiento : date
+  + peso : decimal
+  + propietario() : BelongsTo
+  + citas() : HasMany
+  + consultas() : HasMany
+  + vacunaciones() : HasMany
+  + proximaDosis() : Vacunacion
+  + listarDelPropietario(userId)
+  + edad() : string
+  + perteneceA(User) : bool
+}
+
+class Cita {
+  + TIPOS : array
+  + fecha : date
+  + hora : time
+  + tipo : string
+  + motivo : string
+  + estado : enum
+  + mascota() : BelongsTo
+  + veterinario() : BelongsTo
+  + consulta() : HasOne
+  + agendaDelVeterinario(vetId, fecha)
+  + listarDelPropietario(userId, estado)
+  + proximaDelPropietario(userId)
+  + horarioOcupado(vetId, fecha, hora) : bool
+  + sePuedeAtender() : bool
+  + sePuedeCancelar() : bool
+  + horaCorta() : string
+}
+
+class Consulta {
+  + sintomas : text
+  + diagnostico : text
+  + tratamiento : text
+  + peso : decimal
+  + temperatura : decimal
+  + cita() : BelongsTo
+  + mascota() : BelongsTo
+  + veterinario() : BelongsTo
+  + recetas() : HasMany
+  + listarDelVeterinario(vetId)
+}
+
+class Receta {
+  + codigo : string
+  + dosis : string
+  + frecuencia : string
+  + duracion_dias : int
+  + indicaciones : text
+  + consulta() : BelongsTo
+  + medicamento() : BelongsTo
+  + siguienteCodigo() : string
+  + listarDelVeterinario(vetId)
+}
+
+class Medicamento {
+  + nombre : string
+  + presentacion : string
+  + stock : int
+  + recetas() : HasMany
+  + nombreCompleto() : string
+  + estaEnUso() : bool
+}
+
+class Vacunacion {
+  + TIPOS : array
+  + tipo : enum
+  + producto : string
+  + fecha_aplicacion : date
+  + proxima_dosis : date
+  + recordatorio_enviado_at : datetime
+  + mascota() : BelongsTo
+  + veterinario() : BelongsTo
+  + scopePendientesDeRecordatorio(query, dias)
+  + nombreTipo() : string
+  + marcarRecordatorioEnviado()
+}
+
+Model <|-- User
+Model <|-- Mascota
+Model <|-- Cita
+Model <|-- Consulta
+Model <|-- Receta
+Model <|-- Medicamento
+Model <|-- Vacunacion
+
+User "1" -- "0..*" Mascota : propietario >
+Mascota "1" -- "0..*" Cita : tiene >
+User "1" -- "0..*" Cita : veterinario >
+Cita "1" -- "0..1" Consulta : genera >
+Mascota "1" -- "0..*" Consulta
+Consulta "1" *-- "0..*" Receta : contiene >
+Medicamento "1" -- "0..*" Receta : se receta en >
+Mascota "1" -- "0..*" Vacunacion : recibe >
+User "1" -- "0..*" Vacunacion : aplica >
+@enduml

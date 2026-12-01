@@ -1,0 +1,40 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam sequenceParticipant {
+  BackgroundColor #DCF3EF
+  BorderColor #0F766E
+}
+autonumber
+actor Propietario as P
+boundary "propietario/citas/\ncreate.blade.php" as V
+control "Propietario\\CitaController" as C
+entity "Mascota" as M
+entity "Cita" as CI
+database "MySQL" as DB
+
+P -> V : Llena mascota, veterinario,\ntipo, fecha, hora y motivo
+V -> C : POST /propietario/citas (store)
+C -> C : $request->validate(...)
+alt datos inválidos
+  C --> V : back()->withErrors()
+  V --> P : Muestra errores en rojo
+else datos válidos
+  C -> M : findOrFail(mascota_id)
+  M -> DB : SELECT * FROM mascotas WHERE id = ?
+  C -> M : perteneceA(usuario)
+  C -> C : ¿hora ya pasó? (fecha = hoy)
+  C -> CI : horarioOcupado(vet, fecha, hora)
+  CI -> DB : SELECT EXISTS ... FROM citas\nWHERE veterinario_id, fecha, hora,\nestado <> 'cancelada'
+  DB --> CI : true / false
+  alt horario ocupado
+    C --> V : back()->withErrors(['hora' => ...])
+    V --> P : "El veterinario ya tiene una cita..."
+  else horario libre
+    C -> CI : create($datos + estado 'pendiente')
+    CI -> DB : INSERT INTO citas
+    C --> V : redirect(citas.index)->with('success')
+    V --> P : "Cita solicitada para ..."
+  end
+end
+@enduml
