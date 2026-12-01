@@ -78,7 +78,7 @@ Route::middleware(['auth', 'rol:veterinario'])
 
 /*
 |--------------------------------------------------------------------------
-| Módulo Propietario (cliente) - Hito 2: datos reales
+| Módulo Propietario (cliente)
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'rol:propietario'])
