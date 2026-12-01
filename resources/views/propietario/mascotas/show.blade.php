@@ -97,7 +97,8 @@
                     <p><b>Tratamiento:</b> {{ $consulta->tratamiento }}</p>
                 @endif
                 @foreach ($consulta->recetas as $receta)
-                    <p class="receta">Receta {{ $receta->codigo }}: {{ $receta->medicamento->nombreCompleto() }}, {{ $receta->dosis }} {{ strtolower($receta->frecuencia) }} por {{ $receta->duracion_dias }} días.</p>
+                    <p class="receta">Receta {{ $receta->codigo }}: {{ $receta->medicamento->nombreCompleto() }}, {{ $receta->dosis }} {{ strtolower($receta->frecuencia) }} por {{ $receta->duracion_dias }} días.
+                        <a href="{{ route('propietario.recetas.imprimir', $receta) }}">Ver receta</a></p>
                 @endforeach
             </div>
         @endforeach
