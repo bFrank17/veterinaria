@@ -53,6 +53,22 @@ class Mascota extends Model
         return $this->hasMany(Consulta::class);
     }
 
+    public function vacunaciones(): HasMany
+    {
+        return $this->hasMany(Vacunacion::class);
+    }
+
+    /**
+     * Próxima vacuna o desparasitación pendiente de la mascota.
+     */
+    public function proximaDosis(): ?Vacunacion
+    {
+        return $this->vacunaciones()
+            ->whereDate('proxima_dosis', '>=', today())
+            ->orderBy('proxima_dosis')
+            ->first();
+    }
+
     /**
      * Solo las mascotas del propietario indicado.
      */

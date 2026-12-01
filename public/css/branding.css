@@ -228,6 +228,23 @@ h1, h2, h3 { color: var(--color-secundario); }
 .acciones .btn { margin: 2px 4px 2px 0; }
 .campo-check label { font-weight: 400; display: flex; gap: 8px; align-items: center; }
 
+/* ---------- Receta imprimible ---------- */
+.hoja-receta { display: block; padding: 24px; }
+.receta-acciones { max-width: 800px; margin: 0 auto 16px; }
+.receta { max-width: 800px; margin: 0 auto; background: var(--color-superficie); border: 1px solid var(--color-borde); padding: 32px; }
+.receta-encabezado { display: flex; justify-content: space-between; border-bottom: 3px solid var(--color-primario); margin-bottom: 20px; }
+.receta-encabezado h1 { margin: 0; }
+.receta-encabezado h1 span { color: var(--color-acento); }
+.receta-codigo { text-align: right; }
+.receta-firma { margin-top: 60px; text-align: center; }
+.receta-firma p { margin: 2px 0; }
+
+@media print {
+    .receta-acciones { display: none; }
+    .hoja-receta { padding: 0; background: #fff; }
+    .receta { border: none; }
+}
+
 @media (max-width: 700px) {
     .fila { grid-template-columns: 1fr; }
     .encabezado, .menu { padding-left: 14px; padding-right: 14px; }

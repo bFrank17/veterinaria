@@ -1,14 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\MedicamentoController;
+use App\Http\Controllers\Admin\ReporteController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\Propietario\CitaController;
 use App\Http\Controllers\Propietario\MascotaController;
+use App\Http\Controllers\Propietario\RecetaController as RecetaPropietarioController;
 use App\Http\Controllers\Veterinario\AgendaController;
 use App\Http\Controllers\Veterinario\ConsultaController;
 use App\Http\Controllers\Veterinario\RecetaController;
+use App\Http\Controllers\Veterinario\VacunacionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -42,6 +45,8 @@ Route::middleware(['auth', 'rol:administrador'])
 
         Route::resource('medicamentos', MedicamentoController::class)
             ->except('show');
+
+        Route::get('reportes', [ReporteController::class, 'index'])->name('reportes.index');
     });
 
 /*
@@ -64,11 +69,16 @@ Route::middleware(['auth', 'rol:veterinario'])
         Route::get('recetas', [RecetaController::class, 'index'])->name('recetas.index');
         Route::get('consultas/{consulta}/receta', [RecetaController::class, 'create'])->name('recetas.create');
         Route::post('consultas/{consulta}/receta', [RecetaController::class, 'store'])->name('recetas.store');
+        Route::get('recetas/{receta}/imprimir', [RecetaController::class, 'imprimir'])->name('recetas.imprimir');
+
+        Route::get('vacunaciones', [VacunacionController::class, 'index'])->name('vacunaciones.index');
+        Route::get('vacunaciones/registrar', [VacunacionController::class, 'create'])->name('vacunaciones.create');
+        Route::post('vacunaciones', [VacunacionController::class, 'store'])->name('vacunaciones.store');
     });
 
 /*
 |--------------------------------------------------------------------------
-| Módulo Propietario (cliente) - Hito 2: datos reales
+| Módulo Propietario (cliente)
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'rol:propietario'])
@@ -88,6 +98,8 @@ Route::middleware(['auth', 'rol:propietario'])
         Route::get('citas/solicitar', [CitaController::class, 'create'])->name('citas.create');
         Route::post('citas', [CitaController::class, 'store'])->name('citas.store');
         Route::patch('citas/{cita}/cancelar', [CitaController::class, 'cancelar'])->name('citas.cancelar');
+
+        Route::get('recetas/{receta}/imprimir', [RecetaPropietarioController::class, 'imprimir'])->name('recetas.imprimir');
     });
 
 require __DIR__.'/settings.php';

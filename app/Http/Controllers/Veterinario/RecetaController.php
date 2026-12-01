@@ -59,6 +59,15 @@ class RecetaController extends Controller
             ->with('success', 'Receta '.$receta->codigo.' emitida correctamente.');
     }
 
+    public function imprimir(Request $request, Receta $receta)
+    {
+        $this->verificarConsulta($request, $receta->consulta);
+
+        $receta->load(['consulta.mascota.propietario', 'consulta.veterinario', 'medicamento']);
+
+        return view('recetas.imprimir', compact('receta'));
+    }
+
     private function verificarConsulta(Request $request, Consulta $consulta): void
     {
         abort_unless($consulta->veterinario_id === $request->user()->id, 403, 'Esta consulta no es tuya.');

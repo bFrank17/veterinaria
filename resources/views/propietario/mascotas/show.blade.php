@@ -55,6 +55,34 @@
         </table>
     @endif
 
+    <h2>Vacunas y desparasitaciones</h2>
+    @if ($mascota->vacunaciones->isEmpty())
+        <div class="tarjeta vacio">
+            <p>No hay vacunas ni desparasitaciones registradas.</p>
+        </div>
+    @else
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Aplicada</th>
+                    <th>Tipo</th>
+                    <th>Producto</th>
+                    <th>Próxima dosis</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($mascota->vacunaciones as $vacunacion)
+                    <tr>
+                        <td>{{ $vacunacion->fecha_aplicacion->format('d/m/Y') }}</td>
+                        <td>{{ $vacunacion->nombreTipo() }}</td>
+                        <td>{{ $vacunacion->producto }}</td>
+                        <td>{{ $vacunacion->proxima_dosis?->format('d/m/Y') ?? '—' }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    @endif
+
     <h2>Historial clínico</h2>
     @if ($mascota->consultas->isEmpty())
         <div class="tarjeta vacio">
@@ -69,7 +97,8 @@
                     <p><b>Tratamiento:</b> {{ $consulta->tratamiento }}</p>
                 @endif
                 @foreach ($consulta->recetas as $receta)
-                    <p class="receta">Receta {{ $receta->codigo }}: {{ $receta->medicamento->nombreCompleto() }}, {{ $receta->dosis }} {{ strtolower($receta->frecuencia) }} por {{ $receta->duracion_dias }} días.</p>
+                    <p class="receta">Receta {{ $receta->codigo }}: {{ $receta->medicamento->nombreCompleto() }}, {{ $receta->dosis }} {{ strtolower($receta->frecuencia) }} por {{ $receta->duracion_dias }} días.
+                        <a href="{{ route('propietario.recetas.imprimir', $receta) }}">Ver receta</a></p>
                 @endforeach
             </div>
         @endforeach

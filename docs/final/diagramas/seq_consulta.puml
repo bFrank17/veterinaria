@@ -1,0 +1,41 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam sequenceParticipant {
+  BackgroundColor #DCF3EF
+  BorderColor #0F766E
+}
+autonumber
+actor Veterinario as VE
+boundary "veterinario/consultas/\ncreate.blade.php" as V
+control "Veterinario\\ConsultaController" as C
+entity "Cita" as CI
+entity "Consulta" as CO
+control "Veterinario\\RecetaController" as RC
+entity "Receta /\nMedicamento" as R
+database "MySQL" as DB
+
+VE -> C : GET /veterinario/citas/{cita}/atender
+C -> C : verificarCita() (403 si no es suya)
+C -> DB : historial: consultas de la mascota
+C --> V : vista con historial clínico
+VE -> V : Llena síntomas, diagnóstico,\npeso, temperatura
+V -> C : POST /veterinario/citas/{cita}/atender
+C -> C : $request->validate(...)
+group DB::transaction
+  C -> CI : update(estado = 'atendida')
+  CI -> DB : UPDATE citas
+  C -> CO : create(datos + cita, mascota, veterinario)
+  CO -> DB : INSERT INTO consultas
+end
+opt emitir_receta marcado
+  C --> RC : redirect(recetas.create, consulta)
+  VE -> RC : POST /veterinario/consultas/{consulta}/receta
+  RC -> RC : validate + stock > 0
+  RC -> R : Receta::create(... codigo = siguienteCodigo())
+  R -> DB : INSERT INTO recetas
+  RC -> R : medicamento->decrement('stock')
+  R -> DB : UPDATE medicamentos SET stock = stock - 1
+  RC --> VE : "Receta REC-000X emitida"
+end
+@enduml

@@ -7,6 +7,7 @@ use App\Models\Consulta;
 use App\Models\Medicamento;
 use App\Models\Receta;
 use App\Models\User;
+use App\Models\Vacunacion;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -19,6 +20,7 @@ class DashboardController extends Controller
         $usuario = $request->user();
         $rol = $usuario->rol;
         $proximaCita = null;
+        $proximaVacuna = null;
 
         $resumen = match ($rol) {
             'administrador' => [
@@ -40,8 +42,13 @@ class DashboardController extends Controller
 
         if ($rol === 'propietario') {
             $proximaCita = Cita::proximaDelPropietario($usuario->id);
+            $proximaVacuna = Vacunacion::whereHas('mascota', fn ($q) => $q->where('user_id', $usuario->id))
+                ->with('mascota')
+                ->whereDate('proxima_dosis', '>=', today())
+                ->orderBy('proxima_dosis')
+                ->first();
         }
 
-        return view('dashboard', compact('rol', 'resumen', 'proximaCita'));
+        return view('dashboard', compact('rol', 'resumen', 'proximaCita', 'proximaVacuna'));
     }
 }

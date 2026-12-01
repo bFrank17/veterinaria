@@ -5,7 +5,10 @@
 @section('contenido')
     <div class="cabecera-pagina">
         <h1>Consulta de {{ $consulta->mascota->nombre }}</h1>
-        <a href="{{ route('veterinario.recetas.create', $consulta) }}" class="btn btn-primario">+ Emitir receta</a>
+        <div>
+            <a href="{{ route('veterinario.vacunaciones.create', ['mascota' => $consulta->mascota_id]) }}" class="btn btn-secundario">+ Registrar vacuna</a>
+            <a href="{{ route('veterinario.recetas.create', $consulta) }}" class="btn btn-primario">+ Emitir receta</a>
+        </div>
     </div>
 
     <div class="tarjeta">
@@ -37,6 +40,7 @@
                     <th>Frecuencia</th>
                     <th>Duración</th>
                     <th>Indicaciones</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -48,6 +52,7 @@
                         <td>{{ $receta->frecuencia }}</td>
                         <td>{{ $receta->duracion_dias }} días</td>
                         <td>{{ $receta->indicaciones ?? '—' }}</td>
+                        <td><a href="{{ route('veterinario.recetas.imprimir', $receta) }}">Imprimir</a></td>
                     </tr>
                 @endforeach
             </tbody>

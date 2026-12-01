@@ -28,6 +28,17 @@
             @else
                 <p>No tienes citas próximas.</p>
             @endif
+
+            <h2>Próxima vacuna o desparasitación</h2>
+            @if ($proximaVacuna)
+                <p>
+                    <strong>{{ $proximaVacuna->mascota->nombre }}</strong> ·
+                    {{ $proximaVacuna->nombreTipo() }} ({{ $proximaVacuna->producto }}) ·
+                    {{ $proximaVacuna->proxima_dosis->format('d/m/Y') }}
+                </p>
+            @else
+                <p>No hay dosis programadas.</p>
+            @endif
         </div>
     @endif
 

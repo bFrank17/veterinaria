@@ -29,7 +29,10 @@
                         <td>{{ $receta->consulta->mascota->nombre }}</td>
                         <td>{{ $receta->medicamento->nombreCompleto() }}</td>
                         <td>{{ $receta->dosis }}, {{ $receta->frecuencia }} por {{ $receta->duracion_dias }} días</td>
-                        <td><a href="{{ route('veterinario.consultas.show', $receta->consulta) }}">Ver consulta</a></td>
+                        <td class="acciones">
+                            <a href="{{ route('veterinario.consultas.show', $receta->consulta) }}">Ver consulta</a>
+                            <a href="{{ route('veterinario.recetas.imprimir', $receta) }}">Imprimir</a>
+                        </td>
                     </tr>
                 @endforeach
             </tbody>

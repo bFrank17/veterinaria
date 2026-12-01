@@ -1,0 +1,27 @@
+@startuml
+skinparam dpi 160
+skinparam shadowing false
+skinparam sequenceParticipant {
+  BackgroundColor #DCF3EF
+  BorderColor #0F766E
+}
+autonumber
+participant "Scheduler\n(diario 08:00)" as S
+control "EnviarRecordatorios\n(vetsystem:recordatorios)" as C
+entity "Vacunacion" as VA
+database "MySQL" as DB
+participant "Mail\n(RecordatorioVacunacion)" as M
+actor Propietario as P
+
+S -> C : handle()
+C -> VA : pendientesDeRecordatorio(3)
+VA -> DB : SELECT ... WHERE proxima_dosis entre hoy y hoy+3\nAND recordatorio_enviado_at IS NULL
+DB --> VA : vacunaciones
+loop por cada vacunación
+  C -> M : Mail::to(email)->send(...)
+  M -> P : Correo de recordatorio
+  C -> VA : marcarRecordatorioEnviado()
+  VA -> DB : UPDATE vacunaciones SET recordatorio_enviado_at
+end
+C --> S : "N recordatorio(s) enviado(s)"
+@enduml

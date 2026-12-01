@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+skinparam dpi 160
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #0F766E
+}
+skinparam packageStyle rectangle
+
+actor "Invitado" as I
+actor "Propietario" as P
+actor "Administrador" as A
+actor "Scheduler\n(sistema)" as S
+
+rectangle "VetSystem - Sistema de Gestión de Clínica Veterinaria" {
+  usecase "Registrarse" as UC01
+  usecase "Iniciar sesión" as UC02
+  usecase "Gestionar mis mascotas" as UC03
+  usecase "Solicitar cita" as UC04
+  usecase "Cancelar cita" as UC05
+  usecase "Ver historial clínico\ny recetas" as UC06
+  usecase "Verificar horario\ndisponible" as UC04a
+  usecase "Gestionar usuarios" as UC12
+  usecase "Gestionar medicamentos" as UC13
+  usecase "Ver reportes" as UC14
+  usecase "Enviar recordatorios\nde vacunación" as UC15
+  usecase "Consultar agenda" as UC07
+  usecase "Confirmar cita" as UC08
+  usecase "Atender cita\n(registrar consulta)" as UC09
+  usecase "Emitir receta" as UC10
+  usecase "Imprimir receta" as UC10b
+  usecase "Registrar vacuna /\ndesparasitación" as UC11
+}
+
+actor "Veterinario" as V
+
+I --> UC01
+I --> UC02
+P --> UC03
+P --> UC04
+P --> UC05
+P --> UC06
+A --> UC12
+A --> UC13
+A --> UC14
+S --> UC15
+
+UC07 <-- V
+UC08 <-- V
+UC09 <-- V
+UC10 <-- V
+UC11 <-- V
+
+UC04 ..> UC04a : <<include>>
+UC10 ..> UC09 : <<extend>>
+UC10b ..> UC10 : <<extend>>
+UC06 <.. UC10b : <<extend>>
+@enduml

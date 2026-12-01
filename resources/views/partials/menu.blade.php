@@ -16,12 +16,14 @@
         @if (Auth::user()->esAdministrador())
             <a href="{{ route('admin.usuarios.index') }}" class="{{ request()->routeIs('admin.usuarios.*') ? 'activo' : '' }}">Usuarios</a>
             <a href="{{ route('admin.medicamentos.index') }}" class="{{ request()->routeIs('admin.medicamentos.*') ? 'activo' : '' }}">Medicamentos</a>
+            <a href="{{ route('admin.reportes.index') }}" class="{{ request()->routeIs('admin.reportes.*') ? 'activo' : '' }}">Reportes</a>
         @endif
 
         @if (Auth::user()->esVeterinario())
             <a href="{{ route('veterinario.agenda.index') }}" class="{{ request()->routeIs('veterinario.agenda.*') ? 'activo' : '' }}">Agenda</a>
             <a href="{{ route('veterinario.consultas.index') }}" class="{{ request()->routeIs('veterinario.consultas.*') ? 'activo' : '' }}">Consultas</a>
             <a href="{{ route('veterinario.recetas.index') }}" class="{{ request()->routeIs('veterinario.recetas.*') ? 'activo' : '' }}">Recetas</a>
+            <a href="{{ route('veterinario.vacunaciones.index') }}" class="{{ request()->routeIs('veterinario.vacunaciones.*') ? 'activo' : '' }}">Vacunas</a>
         @endif
 
         @if (Auth::user()->esPropietario())
