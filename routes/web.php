@@ -9,6 +9,7 @@ use App\Http\Controllers\Propietario\MascotaController;
 use App\Http\Controllers\Veterinario\AgendaController;
 use App\Http\Controllers\Veterinario\ConsultaController;
 use App\Http\Controllers\Veterinario\RecetaController;
+use App\Http\Controllers\Veterinario\VacunacionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -64,6 +65,10 @@ Route::middleware(['auth', 'rol:veterinario'])
         Route::get('recetas', [RecetaController::class, 'index'])->name('recetas.index');
         Route::get('consultas/{consulta}/receta', [RecetaController::class, 'create'])->name('recetas.create');
         Route::post('consultas/{consulta}/receta', [RecetaController::class, 'store'])->name('recetas.store');
+
+        Route::get('vacunaciones', [VacunacionController::class, 'index'])->name('vacunaciones.index');
+        Route::get('vacunaciones/registrar', [VacunacionController::class, 'create'])->name('vacunaciones.create');
+        Route::post('vacunaciones', [VacunacionController::class, 'store'])->name('vacunaciones.store');
     });
 
 /*

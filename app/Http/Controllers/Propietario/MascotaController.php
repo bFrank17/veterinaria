@@ -48,6 +48,7 @@ class MascotaController extends Controller
         $mascota->load([
             'citas' => fn ($q) => $q->with('veterinario')->orderByDesc('fecha'),
             'consultas' => fn ($q) => $q->with(['veterinario', 'recetas.medicamento'])->latest(),
+            'vacunaciones' => fn ($q) => $q->latest('fecha_aplicacion'),
         ]);
 
         return view('propietario.mascotas.show', compact('mascota'));
