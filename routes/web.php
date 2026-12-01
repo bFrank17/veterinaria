@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\MedicamentoController;
+use App\Http\Controllers\Admin\ReporteController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InicioController;
@@ -44,6 +45,8 @@ Route::middleware(['auth', 'rol:administrador'])
 
         Route::resource('medicamentos', MedicamentoController::class)
             ->except('show');
+
+        Route::get('reportes', [ReporteController::class, 'index'])->name('reportes.index');
     });
 
 /*

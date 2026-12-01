@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'after' => 'El campo :attribute debe ser una fecha posterior a :date.',
     'after_or_equal' => 'El campo :attribute debe ser una fecha posterior o igual a :date.',
     'before_or_equal' => 'El campo :attribute debe ser una fecha anterior o igual a :date.',
     'between' => [
@@ -55,5 +56,11 @@ return [
         'duracion_dias' => 'duración',
         'nombre' => 'nombre',
         'stock' => 'stock',
+        'producto' => 'producto',
+        'fecha_aplicacion' => 'fecha de aplicación',
+        'proxima_dosis' => 'próxima dosis',
+        'observaciones' => 'observaciones',
+        'desde' => 'fecha inicial',
+        'hasta' => 'fecha final',
     ],
 ];

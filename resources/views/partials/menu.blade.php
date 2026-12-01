@@ -16,6 +16,7 @@
         @if (Auth::user()->esAdministrador())
             <a href="{{ route('admin.usuarios.index') }}" class="{{ request()->routeIs('admin.usuarios.*') ? 'activo' : '' }}">Usuarios</a>
             <a href="{{ route('admin.medicamentos.index') }}" class="{{ request()->routeIs('admin.medicamentos.*') ? 'activo' : '' }}">Medicamentos</a>
+            <a href="{{ route('admin.reportes.index') }}" class="{{ request()->routeIs('admin.reportes.*') ? 'activo' : '' }}">Reportes</a>
         @endif
 
         @if (Auth::user()->esVeterinario())
